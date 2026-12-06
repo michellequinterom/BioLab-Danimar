@@ -89,6 +89,7 @@ python -m pytest -v
 | `tests/test_pacientes.py` | Registro válido, campos obligatorios, cédula numérica y no repetida, rango de edad y búsqueda |
 | `tests/test_ordenes.py` | Cálculo del total, exámenes repetidos, orden sin paciente o sin exámenes, precio fijo en la orden, examen inexistente, abonos, abono mayor al saldo y pago completo |
 | `tests/test_reglas.py` | Reglas del negocio por separado: datos del paciente, lectura del monto, validación del abono y estado de pago |
+| `tests/test_dobles.py` | Pruebas unitarias aisladas con stubs y mocks: creación de la orden sin base de datos real, que un abono inválido no escriba nada y los caminos de `orden_pago` que salieron del cálculo de complejidad ciclomática |
 
 ## Cómo contribuir
 El flujo de ramas, commits, Pull Requests y versiones está en [`CONTRIBUTING.md`](CONTRIBUTING.md). Los cambios de cada versión están en [`CHANGELOG.md`](CHANGELOG.md).
