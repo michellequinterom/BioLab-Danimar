@@ -8,6 +8,8 @@
 # cambia una regla, solo se toca este archivo (principio S de SOLID).
 # ============================================================
 
+import re
+
 TOLERANCIA = 0.001   # margen para comparar dinero guardado como decimal
 
 
@@ -29,10 +31,12 @@ def validar_paciente(cedula, nombre, edad):
 # ---------------- HU-03: Pagos (regla RN-04) ----------------
 def leer_monto(texto):
     """Convierte lo que escribe la licenciada en un número.
-    '1.350,50' -> 1350.5 | '1350.5' -> 1350.5 | texto inválido -> 0."""
+    '1.350,50' -> 1350.5 | '25.000' -> 25000 | '1350.5' -> 1350.5 | texto inválido -> 0."""
     txt = (texto or "").strip()
     if "," in txt:                                   # formato 1.350,50
         txt = txt.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"\d{1,3}(\.\d{3})+", txt):    # formato 25.000 o 1.000.000
+        txt = txt.replace(".", "")
     try:
         return float(txt or 0)
     except ValueError:

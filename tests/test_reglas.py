@@ -36,3 +36,11 @@ def test_estado_pago():
     assert reglas.estado_pago(0, 3500) == "pendiente"
     assert reglas.estado_pago(1000, 3500) == "parcial"
     assert reglas.estado_pago(3500, 3500) == "pago"
+
+
+def test_leer_monto_con_puntos_de_miles():
+    # La pantalla muestra el dinero como 1.350,00, así que la licenciada
+    # escribe los miles con punto. Antes "25.000" se leía como 25 pesos.
+    assert reglas.leer_monto("25.000") == 25000
+    assert reglas.leer_monto("1.000.000") == 1000000
+    assert reglas.leer_monto("2.5") == 2.5          # un decimal con punto sigue igual

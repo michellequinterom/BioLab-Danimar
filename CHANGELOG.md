@@ -3,6 +3,10 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Las versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [0.1.1] - 2026-12
+### Corregido
+- Los montos escritos con punto de miles ("25.000" o "1.000.000") ahora se leen como miles de pesos. Antes "10.000" se guardaba como 10 pesos y un abono mayor que el saldo podía pasar como válido.
+
 ## [0.1.0] - 2026-11
 Primer release etiquetado del MVP.
 
